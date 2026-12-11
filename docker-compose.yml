@@ -1,0 +1,22 @@
+# Local MongoDB for development:  docker compose up -d
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+  # Local LiveKit dev server (API key "devkey", secret "secret"). Mic/camera work on http://localhost.
+  # To test from another device on your network, change --node-ip to this machine's LAN IP.
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+
+volumes:
+  mongo-data:

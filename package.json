@@ -1,0 +1,24 @@
+{
+  "name": "collabo",
+  "version": "1.0.0",
+  "description": "Collabo - Unified Real-Time Collaborative Workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "node dev.js",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "build": "npm run build -w collabo-client",
+    "start": "node server/server.js",
+    "setup": "node scripts/setup.js",
+    "test": "npm test -w collabo-server && npm test -w collabo-client",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,33 @@
+# Render Blueprint: one free web service that serves both the API and the built client.
+# Fill the "sync: false" values in the Render dashboard when prompted (never commit them).
+services:
+  - type: web
+    name: collabo
+    runtime: node
+    plan: free
+    # Dev dependencies are needed for the client build (Vite).
+    buildCommand: npm ci --include=dev && npm run build
+    # Run node directly so Render's shutdown signal reaches the server and unsaved boards are flushed.
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI        # MongoDB Atlas connection string
+        sync: false
+      - key: LIVEKIT_URL        # wss://<project>.livekit.cloud
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY     # optional; without it the built-in assistant answers
+        sync: false
+      - key: AI_IMAGE_PROVIDER
+        value: pollinations
+      - key: SEED_DEMO          # "true" creates public demo accounts anyone can use; see DEPLOY.md
+        value: "false"
